@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  postgres-write:
+    image: postgres:15-alpine
+    container_name: erp-postgres-write
+    environment:
+      POSTGRES_DB: erp_core_write
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_write_data:/var/lib/postgresql/data
+    networks:
+      - erp-network
+
+  postgres-read:
+    image: postgres:15-alpine
+    container_name: erp-postgres-read
+    environment:
+      POSTGRES_DB: erp_core_read
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_read_data:/var/lib/postgresql/data
+    networks:
+      - erp-network
+
+volumes:
+  postgres_write_data:
+  postgres_read_data:
+
+networks:
+  erp-network:
+    driver: bridge
