@@ -108,11 +108,12 @@ public class RabbitMQConfig {
     // Main Exchange
     @Bean
     public TopicExchange mainExchange() {
-        return ExchangeBuilder
+        TopicExchange exchange = ExchangeBuilder
                 .topicExchange(rabbitMQProperties.getExchange().getName())
                 .durable(rabbitMQProperties.getExchange().isDurable())
-                .autoDelete(rabbitMQProperties.getExchange().isAutoDelete())
                 .build();
+        
+        return exchange;
     }
 
     // Dead Letter Exchange

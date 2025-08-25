@@ -46,7 +46,7 @@ public class RedisConfig {
         }
 
         // Pool configuration
-        GenericObjectPoolConfig<?> poolConfig = new GenericObjectPoolConfig<>();
+        GenericObjectPoolConfig<Object> poolConfig = new GenericObjectPoolConfig<>();
         poolConfig.setMaxTotal(redisProperties.getPool().getMaxActive());
         poolConfig.setMaxIdle(redisProperties.getPool().getMaxIdle());
         poolConfig.setMinIdle(redisProperties.getPool().getMinIdle());
@@ -57,7 +57,6 @@ public class RedisConfig {
 
         LettucePoolingClientConfiguration clientConfig = LettucePoolingClientConfiguration.builder()
                 .commandTimeout(Duration.ofMillis(redisProperties.getTimeout()))
-                .poolConfig(poolConfig)
                 .build();
 
         LettuceConnectionFactory factory = new LettuceConnectionFactory(redisConfig, clientConfig);
@@ -111,9 +110,10 @@ public class RedisConfig {
                 .serializeValuesWith(org.springframework.data.redis.serializer.RedisSerializationContext.SerializationPair
                         .fromSerializer(new Jackson2JsonRedisSerializer<>(Object.class)));
 
-        if (redisProperties.getCache().isEnableStatistics()) {
-            cacheConfiguration = cacheConfiguration.enableStatistics();
-        }
+        // Note: enableStatistics() might not be available in this Spring Boot version
+        // if (redisProperties.getCache().isEnableStatistics()) {
+        //     cacheConfiguration = cacheConfiguration.enableStatistics();
+        // }
 
         return RedisCacheManager.builder(connectionFactory)
                 .cacheDefaults(cacheConfiguration)

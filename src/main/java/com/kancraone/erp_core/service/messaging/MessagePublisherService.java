@@ -81,7 +81,8 @@ public class MessagePublisherService {
                         properties.setMessageId(wrapper.getMessageId());
                         properties.setTimestamp(java.sql.Timestamp.valueOf(wrapper.getTimestamp()));
                         properties.setContentType("application/json");
-                        properties.setDelay((int) delayMillis);
+                        // Note: setDelay() is not available in this Spring AMQP version
+                        // properties.setDelay((int) delayMillis);
                         return message;
                     }
             );

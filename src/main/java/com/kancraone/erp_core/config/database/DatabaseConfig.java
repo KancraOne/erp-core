@@ -2,6 +2,7 @@ package com.kancraone.erp_core.config.database;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
@@ -21,6 +22,7 @@ import java.util.Properties;
 
 @Slf4j
 @Configuration
+@ConditionalOnProperty(name = "spring.profiles.active", havingValue = "prod")
 @EnableTransactionManagement
 @EnableJpaRepositories(
     basePackages = "com.kancraone.erp_core.repository",
